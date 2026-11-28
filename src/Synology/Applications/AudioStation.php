@@ -56,40 +56,19 @@ class AudioStation extends Authenticate
     public function getObjects($type, $limit = 25, $offset = 0, $additional = 'song_tag,song_audio,song_rating')
     {
         $path = '';
-        switch ($type) {
-            case 'Album':
-                $path = 'AudioStation/album.cgi';
-                break;
-            case 'Composer':
-                $path = 'AudioStation/composer.cgi';
-                break;
-            case 'Genre':
-                $path = 'AudioStation/genre.cgi';
-                break;
-            case 'Artist':
-                $path = 'AudioStation/artist.cgi';
-                break;
-            case 'Folder':
-                $path = 'AudioStation/folder.cgi';
-                break;
-            case 'Song':
-                $path = 'AudioStation/song.cgi';
-                break;
-            case 'Radio':
-                $path = 'AudioStation/radio.cgi';
-                break;
-            case 'Playlist':
-                $path = 'AudioStation/playlist.cgi';
-                break;
-            case 'RemotePlayer':
-                $path = 'AudioStation/remote_player.cgi';
-                break;
-            case 'MediaServer':
-                $path = 'AudioStation/media_server.cgi';
-                break;
-            default:
-                throw new Exception('Unknown "' . $type . '" object');
-        }
+        $path = match ($type) {
+            'Album' => 'AudioStation/album.cgi',
+            'Composer' => 'AudioStation/composer.cgi',
+            'Genre' => 'AudioStation/genre.cgi',
+            'Artist' => 'AudioStation/artist.cgi',
+            'Folder' => 'AudioStation/folder.cgi',
+            'Song' => 'AudioStation/song.cgi',
+            'Radio' => 'AudioStation/radio.cgi',
+            'Playlist' => 'AudioStation/playlist.cgi',
+            'RemotePlayer' => 'AudioStation/remote_player.cgi',
+            'MediaServer' => 'AudioStation/media_server.cgi',
+            default => throw new Exception('Unknown "' . $type . '" object'),
+        };
 
         return $this->request($type, $path, 'list', ['limit' => $limit, 'offset' => $offset, 'additional' => $additional]);
     }
@@ -107,19 +86,12 @@ class AudioStation extends Authenticate
     public function getObjectInfo($type, $id)
     {
         $path = '';
-        switch ($type) {
-            case 'Folder':
-                $path = 'AudioStation/folder.cgi';
-                break;
-            case 'Song':
-                $path = 'AudioStation/song.cgi';
-                break;
-            case 'Playlist':
-                $path = 'AudioStation/playlist.cgi';
-                break;
-            default:
-                throw new Exception('Unknown "' . $type . '" object');
-        }
+        $path = match ($type) {
+            'Folder' => 'AudioStation/folder.cgi',
+            'Song' => 'AudioStation/song.cgi',
+            'Playlist' => 'AudioStation/playlist.cgi',
+            default => throw new Exception('Unknown "' . $type . '" object'),
+        };
 
         return $this->request($type, $path, 'getinfo', ['id' => $id]);
     }
@@ -137,16 +109,11 @@ class AudioStation extends Authenticate
     public function getObjectCover($type, $id)
     {
         $method = '';
-        switch ($type) {
-            case 'Song':
-                $method = 'getsongcover';
-                break;
-            case 'Folder':
-                $method = 'getfoldercover';
-                break;
-            default:
-                throw new Exception('Unknown "' . $type . '" object');
-        }
+        $method = match ($type) {
+            'Song' => 'getsongcover',
+            'Folder' => 'getfoldercover',
+            default => throw new Exception('Unknown "' . $type . '" object'),
+        };
 
         return $this->request('Cover', 'AudioStation/cover.cgi', $method, ['id' => $id]);
     }

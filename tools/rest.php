@@ -18,10 +18,7 @@ const API_KEY_RADARR = '...';
 class RestApiGateway
 {
     public string $scheme = 'http://';
-    public string $address = 'diskstation';
     public int $port = 5000;
-    /** @var array<string, mixed> */
-    public array $options = [];
     public string $config_dir = __DIR__;
     /** @var array<string, mixed> */
     public array $server = [];
@@ -32,9 +29,8 @@ class RestApiGateway
      * @param int $port
      * @param array<string, mixed> $options
      */
-    public function __construct($address, $port = 5000, $options = [])
+    public function __construct(public string $address, $port = 5000, public array $options = [])
     {
-        $this->address = $address;
         if (!empty($port) && is_numeric($port)) {
             $this->port = (int) $port;
         }
@@ -43,8 +39,7 @@ class RestApiGateway
         } else {
             $this->scheme = 'http://';
         }
-        $this->options = $options;
-        $this->config_dir = $options['config_dir'] ?? __DIR__;
+        $this->config_dir = $this->options['config_dir'] ?? __DIR__;
     }
 
     /**
@@ -85,8 +80,8 @@ class RestApiGateway
      */
     public function checkValidHost($host)
     {
-        if (in_array($host, ['localhost', '127.0.0.1', '::1', 'diskstation', $this->address]) ||
-            str_starts_with($host, '192.168.')) {
+        if (in_array($host, ['localhost', '127.0.0.1', '::1', 'diskstation', $this->address])
+            || str_starts_with($host, '192.168.')) {
             return true;
         }
         return false;
@@ -282,10 +277,10 @@ class RestApiGateway
         $path = $api2url[$api];
 
         // if we use the Swagger UI
-        if (!empty($query) && strpos($query, 'api_key=') !== false) {
+        if (!empty($query) && str_contains($query, 'api_key=')) {
             $query = str_replace('api_key=', '_sid=', $query);
         }
-        if (strpos($path, 'photo/webapi/') === 0) {
+        if (str_starts_with($path, 'photo/webapi/')) {
             $url = $this->scheme . $this->address . '/' . $path . '?api=' . $api . '&version=' . $version . '&method=' . $method;
         } else {
             $url = $this->scheme . $this->address . ':' . strval($this->port) . '/webapi/' . $path . '?api=' . $api . '&version=' . $version . '&method=' . $method;

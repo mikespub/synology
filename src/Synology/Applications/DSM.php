@@ -53,46 +53,21 @@ class DSM extends Authenticate
     public function getObjects($type, $limit = 25, $offset = 0)
     {
         $path = '';
-        switch ($type) {
-            case 'User':
-                $path = 'dsm/user.cgi';
-                break;
-            case 'Share':
-                $path = 'dsm/share.cgi';
-                break;
-            case 'Group':
-                $path = 'dsm/group.cgi';
-                break;
-            case 'Application':
-                $path = 'dsm/app.cgi';
-                break;
-            case 'Service':
-                $path = 'dsm/service.cgi';
-                break;
-            case 'Package':
-                $path = 'dsm/package.cgi';
-                break;
-            case 'Network':
-                $path = 'dsm/network.cgi';
-                break;
-            case 'Volume':
-                $path = 'dsm/volume.cgi';
-                break;
-            case 'AutoBlock':
-                $path = 'dsm/autoblock.cgi';
-                break;
-            case 'LogViewer':
-                $path = 'dsm/logviewer.cgi';
-                break;
-            case 'Connection':
-                $path = 'dsm/connection.cgi';
-                break;
-            case 'iSCSI':
-                $path = 'dsm/iscsi.cgi';
-                break;
-            default:
-                throw new Exception('Unknown "' . $type . '" object');
-        }
+        $path = match ($type) {
+            'User' => 'dsm/user.cgi',
+            'Share' => 'dsm/share.cgi',
+            'Group' => 'dsm/group.cgi',
+            'Application' => 'dsm/app.cgi',
+            'Service' => 'dsm/service.cgi',
+            'Package' => 'dsm/package.cgi',
+            'Network' => 'dsm/network.cgi',
+            'Volume' => 'dsm/volume.cgi',
+            'AutoBlock' => 'dsm/autoblock.cgi',
+            'LogViewer' => 'dsm/logviewer.cgi',
+            'Connection' => 'dsm/connection.cgi',
+            'iSCSI' => 'dsm/iscsi.cgi',
+            default => throw new Exception('Unknown "' . $type . '" object'),
+        };
 
         return $this->request($type, $path, 'list', ['limit' => $limit, 'offset' => $offset]);
     }

@@ -17,17 +17,11 @@ abstract class AbstractApi
     public const PROTOCOL_HTTP = 'http';
     public const PROTOCOL_HTTPS = 'https';
     public const CONNECT_TIMEOUT = 2000; //2s
-    public const REQUEST_TIMEOUT = 30000; //30s
-
-    protected $serviceName = null;
-    protected $namespace = null;
-    protected $version = 1;
+    public const REQUEST_TIMEOUT = 30000;
     protected $associative = false;
     private $protocol = self::PROTOCOL_HTTP;
     private $port = 80;
-    private $address = '';
     private $debug = false;
-    private $verifySSL = false;
     private $separator = '&';
     private $encoding = PHP_QUERY_RFC3986;
     private $errorCodes = [
@@ -70,12 +64,8 @@ abstract class AbstractApi
      * @param ?int    $version @deprecated can vary per api method
      * @param bool    $verifySSL
      */
-    public function __construct($serviceName, $namespace, $address, $port = null, $protocol = self::PROTOCOL_HTTP, $version = 1, $verifySSL = false)
+    public function __construct(protected $serviceName, protected $namespace, private $address, $port = null, $protocol = self::PROTOCOL_HTTP, protected $version = 1, private $verifySSL = false)
     {
-        $this->serviceName = $serviceName;
-        $this->namespace   = $namespace;
-        $this->address     = $address;
-        $this->verifySSL   = $verifySSL;
         $this->separator   = ini_get('arg_separator.output');
 
         if (!empty($port) && is_numeric($port)) {
@@ -85,8 +75,6 @@ abstract class AbstractApi
         if (!empty($protocol)) {
             $this->protocol = $protocol;
         }
-
-        $this->version = $version;
     }
 
     /**

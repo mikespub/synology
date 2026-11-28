@@ -29,9 +29,7 @@ class CoreTest extends TestCase
         $expected = (array) json_decode(file_get_contents($resultPath));
         $apiNames = array_keys($expected);
         $prefix = 'SYNO.Core.';
-        $expected = array_filter($apiNames, function ($api) use ($prefix) {
-            return str_starts_with($api, $prefix);
-        });
+        $expected = array_filter($apiNames, fn($api) => str_starts_with($api, $prefix));
         sort($expected);
         $this->assertEquals($expected, $result);
     }

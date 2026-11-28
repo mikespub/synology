@@ -86,7 +86,7 @@ class OpenAPIGenerator
                 }
                 $path = $values['path'];
                 // dirty hack for relative PhotoStation URIs - this uses a PHP session id to authenticate?
-                if ($params['tag'] == 'PhotoStation' && strpos($path, '/') === false) {
+                if ($params['tag'] == 'PhotoStation' && !str_contains($path, '/')) {
                     $path = 'photo/webapi/' . $path;
                 }
                 $api2url[$api] = $path;
@@ -288,7 +288,7 @@ $api2url = [];
             }
             foreach ($json as $api => $values) {
                 $values = $this->cleanApiValues($values);
-                if (strpos($api, 'PhotoStation') === false) {
+                if (!str_contains($api, 'PhotoStation')) {
                     $values = $this->mergeApiValues($api, $values, $auth, $file);
                     if (empty($values)) {
                         continue;

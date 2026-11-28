@@ -14,8 +14,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 class Authenticate extends AbstractApi
 {
-    private Api $authApi;
-    private string $sessionName;
+    private readonly Api $authApi;
+    private readonly string $sessionName;
 
     /**
      * Constructor
@@ -50,9 +50,7 @@ class Authenticate extends AbstractApi
         } else {
             $prefix = $this->namespace . '.' . $serviceName . '.';
         }
-        return array_filter($apiList, function ($api) use ($prefix) {
-            return str_starts_with($api, $prefix);
-        }, ARRAY_FILTER_USE_KEY);
+        return array_filter($apiList, fn($api) => str_starts_with($api, $prefix), ARRAY_FILTER_USE_KEY);
     }
 
     /**

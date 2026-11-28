@@ -55,31 +55,16 @@ class VideoStation extends Authenticate
     {
         $path = '';
         $type = ucfirst($type);
-        switch ($type) {
-            case 'Movie':
-                $path = 'VideoStation/movie.cgi';
-                break;
-            case 'TVShow':
-                $path = 'VideoStation/tvshow.cgi';
-                break;
-            case 'TVShowEpisode':
-                $path = 'VideoStation/tvshow_episode.cgi';
-                break;
-            case 'HomeVideo':
-                $path = 'VideoStation/homevideo.cgi';
-                break;
-            case 'TVRecording':
-                $path = 'VideoStation/tvrecord.cgi';
-                break;
-            case 'Collection':
-                $path = 'VideoStation/collection.cgi';
-                break;
-            case 'Library':
-                $path = 'VideoStation/library.cgi';
-                break;
-            default:
-                throw new Exception('Unknown "' . $type . '" object');
-        }
+        $path = match ($type) {
+            'Movie' => 'VideoStation/movie.cgi',
+            'TVShow' => 'VideoStation/tvshow.cgi',
+            'TVShowEpisode' => 'VideoStation/tvshow_episode.cgi',
+            'HomeVideo' => 'VideoStation/homevideo.cgi',
+            'TVRecording' => 'VideoStation/tvrecord.cgi',
+            'Collection' => 'VideoStation/collection.cgi',
+            'Library' => 'VideoStation/library.cgi',
+            default => throw new Exception('Unknown "' . $type . '" object'),
+        };
 
         return $this->request($type, $path, 'list', ['limit' => $limit, 'offset' => $offset]);
     }
@@ -102,28 +87,15 @@ class VideoStation extends Authenticate
     {
         $path = '';
         $type = ucfirst($type);
-        switch ($type) {
-            case 'Movie':
-                $path = 'VideoStation/movie.cgi';
-                break;
-            case 'TVShow':
-                $path = 'VideoStation/tvshow.cgi';
-                break;
-            case 'TVShowEpisode':
-                $path = 'VideoStation/tvshow_episode.cgi';
-                break;
-            case 'HomeVideo':
-                $path = 'VideoStation/homevideo.cgi';
-                break;
-            case 'TVRecording':
-                $path = 'VideoStation/tvrecord.cgi';
-                break;
-            case 'Collection':
-                $path = 'VideoStation/collection.cgi';
-                break;
-            default:
-                throw new Exception('Unknown "' . $type . '" object');
-        }
+        $path = match ($type) {
+            'Movie' => 'VideoStation/movie.cgi',
+            'TVShow' => 'VideoStation/tvshow.cgi',
+            'TVShowEpisode' => 'VideoStation/tvshow_episode.cgi',
+            'HomeVideo' => 'VideoStation/homevideo.cgi',
+            'TVRecording' => 'VideoStation/tvrecord.cgi',
+            'Collection' => 'VideoStation/collection.cgi',
+            default => throw new Exception('Unknown "' . $type . '" object'),
+        };
 
         return $this->request($type, $path, 'search', [
             'title' => $name,
@@ -150,28 +122,15 @@ class VideoStation extends Authenticate
     {
         $path = '';
         $type = ucfirst($type);
-        switch ($type) {
-            case 'Movie':
-                $path = 'VideoStation/movie.cgi';
-                break;
-            case 'TVShow':
-                $path = 'VideoStation/tvshow.cgi';
-                break;
-            case 'TVShowEpisode':
-                $path = 'VideoStation/tvshow_episode.cgi';
-                break;
-            case 'HomeVideo':
-                $path = 'VideoStation/homevideo.cgi';
-                break;
-            case 'TVRecording':
-                $path = 'VideoStation/tvrecord.cgi';
-                break;
-            case 'Collection':
-                $path = 'VideoStation/collection.cgi';
-                break;
-            default:
-                throw new Exception('Unknow "' . $type . '" object');
-        }
+        $path = match ($type) {
+            'Movie' => 'VideoStation/movie.cgi',
+            'TVShow' => 'VideoStation/tvshow.cgi',
+            'TVShowEpisode' => 'VideoStation/tvshow_episode.cgi',
+            'HomeVideo' => 'VideoStation/homevideo.cgi',
+            'TVRecording' => 'VideoStation/tvrecord.cgi',
+            'Collection' => 'VideoStation/collection.cgi',
+            default => throw new Exception('Unknow "' . $type . '" object'),
+        };
 
         return $this->request($type, $path, 'list', [
             'limit' => $limit,
